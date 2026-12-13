@@ -1,38 +1,38 @@
-# Quant · AI Prep — The Green Book & Beyond
+# Quant & AI Interview Prep
 
-An interactive study companion for **quantitative finance** and **AI/ML** interviews. It turns the classic interview canon — Xinfeng Zhou's _A Practical Guide to Quantitative Finance Interviews_ (the "Green Book"), Hull's _Options, Futures, and Other Derivatives_, and the standard machine-learning texts — into a searchable, filterable, flashcard-style practice set with **full worked solutions** and real LaTeX rendering.
+Practice quantitative finance, machine learning, and ML engineering with searchable flashcards and worked solutions. Choose a problem, work through it before revealing the answer, then mark it solved or star it for review.
 
-🔗 **Live:** deployed on Vercel · **Source:** [github.com/yolowinnn/quant-ai-prep](https://github.com/yolowinnn/quant-ai-prep)
+[Open the app](https://quant-ai-prep.vercel.app) · [Browse the problem bank](lib/problems) · [Explore the tracks](lib/tracks.ts)
 
-## Features
+## 13 tracks across three domains
 
-- **Nine tracks** across two domains — Quant (brainteasers, probability, stochastic calculus, derivatives pricing, calculus & linear algebra, programming) and AI (classical ML, deep learning, ML system design).
-- **First-principles solutions** — every problem derives the result and states a one-line key insight.
-- **Reveal-on-demand flashcards** — hide the solution, reason it out, then flip.
-- **Search & filter** by track, domain, difficulty, starred, or unsolved.
-- **Progress tracking** — star and mark-solved state persists in your browser (`localStorage`).
-- **Beautiful math** — KaTeX rendering for everything from Itô's lemma to Black–Scholes.
-- **Light / dark** theme with a green-book–inspired palette.
+| Domain | Topics |
+| --- | --- |
+| Quantitative finance | Brainteasers, probability, stochastic calculus, derivatives pricing, calculus and linear algebra, programming and algorithms |
+| Machine learning | Classical ML, deep learning, ML system design |
+| ML engineering | [Data management](lib/problems/data-management.ts), [model training](lib/problems/training.ts), [automated research](lib/problems/auto-research.ts), [evaluation](lib/problems/evaluation.ts) |
 
-## Tech stack
+Filter by topic, difficulty, and progress. Solutions use KaTeX for mathematical notation. Starred and solved problems are stored in the current browser.
 
-- [Next.js 15](https://nextjs.org/) (App Router) + React 19 + TypeScript
-- Tailwind CSS 3
-- `react-markdown` + `remark-math` + `rehype-katex` for content rendering
-- `next-themes`, `lucide-react`
+## Local development
 
-## Getting started
+Use Node.js and pnpm.
 
-```bash
-pnpm install
-pnpm dev        # http://localhost:3000
-pnpm build      # production build
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
 ```
 
-## Content structure
+Visit [localhost:3000](http://localhost:3000). Run `pnpm build` to check the production build.
 
-Problems live in `lib/problems/*.ts`, one file per track, each an array of typed `Problem` objects (`lib/types.ts`). Track metadata is in `lib/tracks.ts`. To add a problem, append to the relevant file — the site picks it up automatically (static generation).
+## Add a problem
 
-## Disclaimer
+1. Choose a track in [lib/problems](lib/problems) and add a question using the [Problem type](lib/types.ts).
+2. Give it a unique ID, a worked solution, and a concise takeaway. For a new track, update the [track definitions](lib/tracks.ts) and [problem registry](lib/problems/index.ts).
+3. Open the card and check both the question and the rendered solution.
 
-A study aid with original explanations curated from public references. Not affiliated with any employer or publisher.
+Built with Next.js, TypeScript, Tailwind CSS, React Markdown, and KaTeX.
+
+## References
+
+The problem selection draws on Xinfeng Zhou’s *A Practical Guide to Quantitative Finance Interviews*, John Hull’s *Options, Futures, and Other Derivatives*, and standard ML texts. This independent study aid has no affiliation with an employer or publisher.
